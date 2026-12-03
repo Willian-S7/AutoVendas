@@ -1,0 +1,258 @@
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #101d2c;
+    padding: 15px 10%;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    img:nth-child(1) {
+        width: 40px;
+        height: 40px;
+    }
+
+    img:nth-child(2) {
+        width: 120px;
+        margin: 0;
+    }
+
+    br {
+        color: #026eeb;
+    }
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+    color: #fff;
+    user-select: none;
+    a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 18px;
+
+
+        &:hover {
+            color: #6eb2ff;
+            text-decoration: underline;
+            text-decoration-color: #026eeb;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 8px;
+        }
+    }
+}
+
+#btn-login {
+    background-color: #026eeb;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+
+    &:hover {
+        background-color: #034b9e;
+    }
+}
+
+.principal {
+    display: flex;
+    align-items: center;
+    padding: 20px 10%;
+    height: 30vw;
+    min-height: 220px;
+    max-height: 350px;
+    font-size: clamp(24px, 4vw, 48px);
+    background-color: #101d2c;
+    background-size: auto 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-image: url('img/carro-principal.png');
+    color: #fff;
+    box-sizing: border-box;
+}
+
+.principal-text {
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+
+    h1 {
+        font-size: clamp(24px, 3.2vw, 48px);
+        margin: 0;
+        line-height: 1.1;
+    }
+
+    p {
+        font-size: clamp(14px, 1.4vw, 18px);
+        margin: 0;
+    }
+}
+
+.btn-carros {
+    background-color: #026eeb;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    max-width: 160px;
+
+    &:hover {
+        background-color: #034b9e;
+    }
+}
+
+.area-busca {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 10%;
+    background-color: #EDF1F5;
+    flex-wrap: wrap;
+}
+
+.input-busca {
+    flex: 3;
+    min-width: 200px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #CBD5E1;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+select {
+    flex: 1;
+    min-width: 120px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.btn-buscar {
+    background-color: #026eeb;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    max-width: 160px;
+
+    &:hover {
+        background-color: #034b9e;
+    }
+}
+
+.area-carros {
+    display: grid left;
+    padding: 40px 10%;
+    background-color: #F8FAFC;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+
+    h2 {
+        font-size: clamp(20px, 2.4vw, 32px);
+        color: #101d2c;
+        margin: 0 0 24px 0;
+    }
+}
+
+.carros-destaque {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+article {
+    background-color: #fff;
+    border: 1px solid #DBE3ED;
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 400px;
+
+    img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+
+        &:hover {
+            transform: scale(1.15);
+            transition: transform 0.5s ease;
+        }
+    }
+
+    div {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        h3 {
+            font-size: 20px;
+            margin: 0;
+            color: #101d2c;
+        }
+
+        p:nth-child(2) {
+            font-size: 15px;
+            margin: 0;
+            color: #64748B;
+        }
+
+        p:nth-child(3) {
+            font-size: 24px;
+            margin: 0;
+            color: #007BFF;
+            font-weight: bold;
+        }
+    }
+    
+    button {
+        width: 100%;
+        background-color: #f3f3f3;
+        color: #000000;
+        border: none;
+        padding: 12px;
+        cursor: pointer;
+        border-radius: 8px;
+
+        &:hover {
+            background-color: #ececec;
+        }
+    }
+}
+
+footer {
+    background-color: #101d2c;
+    color: #fff;
+    text-align: center;
+    padding: 1px;
+    font-size: 14px;
+}
+    
