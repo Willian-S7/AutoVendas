@@ -1,16 +1,40 @@
-const listaCarros = document.querySelector(".carros-destaque");
+//filtro
+const inputBusca = document.querySelector(".input-busca");//aplicado
+const selectMarca = document.querySelector(".btn-marca");//aplicado
+const selectPreco = document.querySelector(".btn-preco");//aplicado
+const btnBuscar = document.querySelector(".btn-buscar");//aplicado
+//anuncios
+const listaCarros = document.querySelector(".carros-destaque"); //aplicado
 const carros = [{
         id: 1, marca: "Volkswagen", modelo: "Gol", ano: 2019, motor: "1.0", combustivel: "Flex", preco: 45900, imagem: "img/gol.jpg"
     },
     {
-        id: 2, marca: "Chevrolet", modelo: "Onix", ano: 2020,
-        motor: "1.0", combustivel: "Flex", preco: 63900, imagem: "img/onix.jpg"
+        id: 2, marca: "Chevrolet", modelo: "Onix", ano: 2020, motor: "1.0", combustivel: "Flex", preco: 63900, imagem: "img/onix.jpg"
+    },
+    {
+        id: 3, marca: "Toyota", modelo: "Corolla", ano: 2022, motor: "2.0", combustivel: "Flex", preco: 119900, imagem: "img/corolla.webp"
+    },
+    {
+        id: 4, marca: "Honda", modelo: "Civic", ano: 2021, motor: "2.0", combustivel: "Flex", preco: 109900, imagem: "img/civic.jpg"
+    },
+    {
+        id: 5, marca: "Hyundai", modelo: "HB20", ano: 2022, motor: "1.0", combustivel: "Flex", preco: 74900, imagem: "img/hb20.jpeg"
+    },
+    {
+        id: 6, marca: "Fiat", modelo: "Argo", ano: 2021, motor: "1.3", combustivel: "Flex", preco: 69900, imagem: "img/argo.jpg"
+    },
+    {
+        id: 7, marca: "Volkswagen", modelo: "Polo", ano: 2023, motor: "1.0 Turbo", combustivel: "Flex", preco: 89900, imagem: "img/polo.avif"
+    },
+    {
+        id: 8, marca: "Fiat", modelo: "Uno", ano: 2018, motor: "1.0", combustivel: "Flex", preco: 35900, imagem: "img/uno.jpg"
     }];
 
-function exibirCarros() {
+    //anuncios
+function exibirCarros(lista) {
     listaCarros.replaceChildren();
 
-    carros.forEach((carro) => {
+    lista.forEach((carro) => {
         const article = document.createElement("article");
         const imagem = document.createElement("img");
         const div = document.createElement("div");
@@ -39,4 +63,40 @@ function exibirCarros() {
     });
 }
 
-exibirCarros();
+exibirCarros(carros);
+
+//filtro
+btnBuscar.addEventListener("click", () => {
+    const pesquisa = inputBusca.value.toLowerCase().trim();
+    filtrarCarros(pesquisa, selectMarca.value, selectPreco.value);
+});
+
+function filtrarCarros(pesquisa, marca, precoMaximo) {
+    let carrosFiltrados = [...carros];
+    if (pesquisa !== "") {
+        carrosFiltrados = carrosFiltrados.filter((carro) => {
+            return (carro.marca + " " + carro.modelo).toLowerCase().includes(pesquisa);
+        });
+    }
+
+    if (marca !== "") {
+        carrosFiltrados = carrosFiltrados.filter((carro) => carro.marca === marca);
+    }
+
+    if (precoMaximo === "50000") {
+        carrosFiltrados = carrosFiltrados.filter((carro) => carro.preco <= 50000);
+    } else if (precoMaximo === "100000") {
+        carrosFiltrados = carrosFiltrados.filter((carro) => carro.preco > 50000 && carro.preco <= 100000);
+    } else if (precoMaximo === "acima") {
+        carrosFiltrados = carrosFiltrados.filter((carro) => carro.preco > 100000);
+    }
+
+    if (carrosFiltrados.length === 0) {
+        listaCarros.replaceChildren();
+        const mensagem = document.createElement("p");
+        mensagem.textContent = "Nenhum carro encontrado.";
+        listaCarros.appendChild(mensagem);
+    } else {
+        exibirCarros(carrosFiltrados);
+    }
+}
