@@ -3,6 +3,16 @@ const inputBusca = document.querySelector(".input-busca");//aplicado
 const selectMarca = document.querySelector(".btn-marca");//aplicado
 const selectPreco = document.querySelector(".btn-preco");//aplicado
 const btnBuscar = document.querySelector(".btn-buscar");//aplicado
+
+//modal
+const modalModelo  = document.querySelector(".carro-modelo");
+const modalMarca = document.querySelector(".carro-marca");
+const modalPreco = document.querySelector(".carro-preco");
+const modalDescricao = document.querySelector(".carro-descricao");
+const modal = document.getElementById("modal-carro")
+const modalImagem = document.querySelector(".carro-imagem");
+const btnFechar = document.querySelector(".close");
+
 //anuncios
 const listaCarros = document.querySelector(".carros-destaque"); //aplicado
 const carros = [{
@@ -44,12 +54,17 @@ function exibirCarros(lista) {
         const button = document.createElement("button");
 
         article.classList.add("carro");
+
         imagem.src = carro.imagem;
         imagem.alt = carro.marca + " " + carro.modelo;
         modelo.textContent = carro.marca + " " + carro.modelo;
         informacoes.textContent = "ano: " + carro.ano + " | motor: " + carro.motor + " | combustivel: " + carro.combustivel;
         preco.textContent = carro.preco.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+
         button.textContent = "Ver Detalhes";
+        button.addEventListener("click", () => {
+            abrirModal(carro);
+        })
 
         div.appendChild(modelo);
         div.appendChild(informacoes);
@@ -100,3 +115,25 @@ function filtrarCarros(pesquisa, marca, precoMaximo) {
         exibirCarros(carrosFiltrados);
     }
 }
+
+function abrirModal(carro) {
+    
+    modalImagem.src = carro.imagem;
+    modalImagem.alt = carro.marca + " " + carro.modelo;
+    modalModelo.textContent = carro.modelo;
+    modalMarca.textContent = carro.marca;
+    modalDescricao.textContent = carro.modalDescricao;
+    modalPreco.textContent = carro.preco.toLocaleString("pt-BR", {style: "currency", currency:"BRL"});
+
+    modal.showModal();
+}
+
+btnFechar.addEventListener("click", () => {
+    modal.close();
+});
+
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        modal.close();
+    }
+});

@@ -255,4 +255,122 @@ footer {
     padding: 1px;
     font-size: 14px;
 }
-    
+
+#modal-carro {
+    width: 90%;
+    max-width: 1000px;
+    border: none;
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+#modal-carro::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    position: relative;
+    padding: 30px;
+}
+
+.close{
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 32px;
+    color: #64748B;
+    cursor: pointer;
+
+    &:hover {
+        color: #DC2626;
+    }
+}
+
+.carro-detalhes {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    .carro-imagem {
+        flex: 1;
+        min-width: 240px;
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .carro-info {
+        flex: 1;
+        min-width: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        h3, p {
+            margin: 0;
+        }
+
+        .carro-modelo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #101D2C;
+        }
+
+        .carro-marca {
+          font-size: 16px;  
+          color: #64748B;
+        }
+
+        .carro-preco {
+            font-size: 30px;
+            font-weight: bold;
+            color: #026eeb;
+        }
+
+        .carro-descricao {
+            font-size: 16px;
+            color: #475569;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    header  {
+        flex-wrap: wrap;
+        padding: 12px 5%;
+    }
+
+    .menu {
+        width: 100%;
+        order: 3;
+        justify-content: center;
+    }
+
+    .principal {
+        height: auto;
+        order: 3;
+        justify-content: center;
+        background-position: 70%;
+    }
+
+    .principal-text {
+        max-width: 100%;
+    }
+
+    .area-busca {
+        max-width: 100%;
+        padding: 20px 5%;
+    }
+
+    .btn-buscar {
+        width:  100%;
+        max-width: remove;
+    }
+
+    .area-carros {
+        padding: 24px 5%;
+    }
+}
