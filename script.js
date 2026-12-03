@@ -65,6 +65,9 @@ function exibirCarros(lista) {
         button.addEventListener("click", () => {
             abrirModal(carro);
         })
+        imagem.addEventListener("click", () => {
+            abrirModal(carro);
+        });
 
         div.appendChild(modelo);
         div.appendChild(informacoes);

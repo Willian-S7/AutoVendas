@@ -200,6 +200,7 @@ article {
         height: 160px;
         object-fit: cover;
         display: block;
+        cursor: pointer;
 
         &:hover {
             transform: scale(1.15);
